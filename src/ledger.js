@@ -179,12 +179,12 @@ export function ledgerDrift(ledger, fileSet, nowMs) {
 
   for (const e of ledger.entries) {
     if (e.disposition === 'remove' && fileSet.has(e.path)) {
-      const since = e.since ? `自 ${e.since} ` : '';
+      const since = e.since ? `（自 ${e.since} 起）` : '';
       findings.push({
         rule: 'hygiene/removal-pending',
         severity: 'warn',
         path: e.path,
-        message: `账本标记为待清理（${since}），但文件仍然存在${e.reason ? `：${e.reason}` : ''}`,
+        message: `账本标记为待清理${since}，但文件仍然存在${e.reason ? `：${e.reason}` : ''}`,
         evidence: 'hygiene-baseline.json',
         suggestion: '删除该文件；若决定保留，把 disposition 改回 keep 或 snooze'
       });
